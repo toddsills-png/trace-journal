@@ -1,0 +1,137 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name=apple-mobile-web-app-capable content=yes><meta name=theme-color content="#f5f9f8"><title>Trace · Symptom journal</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:560px;background:#f5f9f8;color:#163d3b;font:16px -apple-system,BlinkMacSystemFont,Arial,sans-serif;padding:max(10px,env(safe-area-inset-top)) 14px max(12px,env(safe-area-inset-bottom))}button,input,textarea{font:inherit;color:inherit;border:0;border-radius:14px;padding:10px;background:white}button,.row,header,nav,.brand{display:flex;align-items:center;justify-content:center;gap:7px}button{font-size:14px;font-weight:600;min-height:42px;cursor:pointer;touch-action:manipulation}button:active{transform:scale(.96)}button:disabled{opacity:.42}header,.row{justify-content:space-between}header{margin-bottom:12px}.brand{font-size:27px;letter-spacing:-1px;font-weight:700;margin-right:auto}.brand svg,.primary{background:#116e65;color:white}.brand svg{width:35px;height:35px;padding:6px;border-radius:12px}button svg{width:19px;height:19px}header button,.box,dialog{border:1px solid #dbe7e4}.box{background:white;border-radius:23px;overflow:hidden;box-shadow:0 5px 15px #16494106}#stage{background:radial-gradient(#bcdad578 .9px,transparent 1px) 50% 50%/17px 17px,#e8f4f1;padding:10px 10px 6px}nav{background:#d7e9e5;border-radius:13px;padding:3px;gap:0}nav button{min-height:34px;padding:6px 17px;background:none}nav .on{background:white;box-shadow:0 1px 5px #245b5322}#map{width:100%;display:block;height:clamp(270px,calc(100svh - 395px),515px);touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:crosshair}#labels{display:flex;margin:5px auto;max-width:100%;justify-content:space-around;color:#456c68;font-size:14px;font-weight:600}#tools{padding:12px}#brushes button{flex:1;flex-direction:column;gap:3px;min-width:0;padding:7px 1px;border:1.5px solid #dce7e4}#brushes .on{border-color:#13776c;background:#edf9f6}#brushes svg{width:65px;height:24px}#brushes span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#colors{margin-top:10px;gap:0}#colors button{background:none;padding:5px;width:14%}i{display:block;width:30px;height:30px;border-radius:100%;background:var(--c)}.on i{outline:2px solid var(--c);outline-offset:3px}#status{text-align:center;font-size:14px;color:#456762;margin:11px 0}footer button{flex:1;min-height:48px;font-size:16px}dialog{margin:auto;width:min(94%,520px);max-height:88dvh;border-radius:24px;color:inherit;padding:18px}dialog::backdrop{background:#0c302f55}h2{margin:0;font-size:22px}p,small{line-height:1.45;color:#506c69}input,textarea{width:100%;border:1px solid #cfdedc;margin:6px 0 15px;min-width:0}article{padding:16px 0;border-top:1px solid #dae7e4;break-inside:avoid}article svg{width:100%;height:auto;max-height:250px}article p{white-space:pre-wrap;overflow-wrap:anywhere}.danger{color:#b33342}#items button{background:#f4f8f7}.views{display:flex}.views>div{flex:1;text-align:center;min-width:0}.views small{display:block}#items h3{position:sticky;top:0;background:white;padding:7px 0}#printout{display:none}
+@media(max-height:700px){#map{height:270px}header{margin-bottom:5px}#tools{padding:6px 10px}#colors{margin-top:4px}#status{margin:7px 0}}
+@media print{body>*{display:none!important}body #printout{display:block!important}body{max-width:none}article button,dialog::backdrop{display:none!important}article svg{max-height:210px}#printout h3{break-after:avoid}}
+@media(max-width:365px){nav button{padding:6px 10px}#stage button{padding-inline:8px}.row{gap:4px}#stage{padding-inline:6px}}header,#stage,button{-webkit-user-select:none;user-select:none}</style>
+<header><div class=brand><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  class="lucide lucide-activity"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2" />
+</svg>
+ Trace</div><button id=log><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  class="lucide lucide-history"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+  <path d="M3 3v5h5" />
+  <path d="M12 7v5l4 2" />
+</svg>
+ History</button><button id=settings aria-label="Customize brushes and help"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  class="lucide lucide-sliders-horizontal"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M10 5H3" />
+  <path d="M12 19H3" />
+  <path d="M14 3v4" />
+  <path d="M16 17v4" />
+  <path d="M21 12h-9" />
+  <path d="M21 19h-5" />
+  <path d="M21 5h-7" />
+  <path d="M8 10v4" />
+  <path d="M8 12H3" />
+</svg>
+</button></header>
+<div class=box><div id=stage><div class=row><nav><button id=bodyBtn>Body</button><button id=headBtn>Head</button></nav><button id=zoom>Zoom</button><button id=undo><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  class="lucide lucide-undo-2"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M9 14 4 9l5-5" />
+  <path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5 5.5 5.5 0 0 1-5.5 5.5H11" />
+</svg>
+ Undo</button></div>
+<svg id=map viewBox="0 0 364 370" aria-label="Draw on the front or back"></svg><div id=labels><span>Front</span><span>Back</span></div></div>
+<div id=tools><div class=row id=brushes></div><div class=row id=colors></div></div></div>
+<div id=status role=status>Tap or draw to log a symptom</div>
+<footer class=row><button id=note><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  class="lucide lucide-notebook-pen"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4" />
+  <path d="M2 6h4" />
+  <path d="M2 10h4" />
+  <path d="M2 14h4" />
+  <path d="M2 18h4" />
+  <path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z" />
+</svg>
+ Add note</button><button class=primary id=fresh><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  class="lucide lucide-plus"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 12h14" />
+  <path d="M12 5v14" />
+</svg>
+ New entry</button></footer>
+<dialog id=modal><div class=row><h2 id=title></h2><button aria-label=Close id=closeBtn><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  class="lucide lucide-x"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M18 6 6 18" />
+  <path d="m6 6 12 12" />
+</svg>
+</button></div><section id=panel></section></dialog><div id=printout></div>
+<script src=anatomy.js></script><script src=pdf.js></script><script src=app.js></script></html>
